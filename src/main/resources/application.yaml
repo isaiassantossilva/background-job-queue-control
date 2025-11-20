@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: background-job-queue-control
+
+  threads.virtual.enabled: true
+  jackson.property-naming-strategy: SNAKE_CASE
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: job
+    password: job
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/job
+    username: job
+    password: job
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+rabbitmq:
+    queues:
+      emails:
+        name: emails
+        concurrency: 100-2000
+#        durable: true
